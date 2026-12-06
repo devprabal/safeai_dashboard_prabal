@@ -15,6 +15,7 @@ Take home [problem](https://hiring.safeai.global/dashboard) implementation.
 │   ├── styles.css
 │   └── README.md
 ├── pyproject.toml
+├── render.yaml
 ├── run_dashboard.py
 ├── service-usage.json
 ├── service-usage_copy_for_test.json
@@ -32,15 +33,20 @@ Take home [problem](https://hiring.safeai.global/dashboard) implementation.
 - `dashboard/README.md` — Dashboard-specific startup and API connection notes.
 - `pyproject.toml` — Project metadata and Python dependencies managed by uv.
 - `uv.lock` — Locked dependency versions for reproducible uv environments.
-- `run_dashboard.py` — Starts the API and dashboard web server together.
+- `render.yaml` — Render Blueprint for building and starting the single web service.
+- `run_dashboard.py` — Starts the local API and dashboard together on port 8000.
 - `service-usage.json` — Main service usage data source loaded by the API and test.
 - `service-usage_copy_for_test.json` — Secondary copy of the service usage data kept in the project.
 - `test_filters.py` — Calls the running API and checks its results against the source JSON, including service normalization and aggregation.
 
 ## Launch everything
 
-From the project root, run `uv run python run_dashboard.py` to start the API on port 8000 and the dashboard on port 5173.
+From the project root, run `uv run python run_dashboard.py` to start the API and dashboard together on port 8000.
 
 ## Run the tests
 
 With the API server running, run `uv run python test_filters.py` from the project root to verify the API responses against `service-usage.json`.
+
+## Deploy on Render
+
+Create a Render Blueprint for this repository; `render.yaml` builds with `uv sync --frozen` and serves the dashboard and API from one web service.

@@ -14,6 +14,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 DATA_FILE = Path(__file__).with_name("service-usage.json")
 
@@ -165,3 +166,7 @@ def get_usage(
         },
         "data": data,
     }
+
+
+# Serve the dashboard from the same origin as the API for local and Render use.
+app.mount("/", StaticFiles(directory=Path(__file__).with_name("dashboard"), html=True), name="dashboard")

@@ -1,26 +1,17 @@
 # Service usage dashboard
 
-The dashboard is a static page that reads filter options and usage records from the FastAPI service at `http://127.0.0.1:8000`.
+The dashboard is served by the FastAPI application, so it uses the same origin as the API.
 
-## Run it
+## Run locally
 
-Start the Python API in one terminal from the project root:
-
-```bash
-uv run uvicorn app:app --reload --port 8000
-```
-
-Serve the dashboard in another terminal from the project root:
+From the project root, run:
 
 ```bash
-python3 -m http.server 5173 --directory dashboard
+uv run python run_dashboard.py
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The API must allow the dashboard origin through CORS; the current FastAPI app allows cross-origin GET requests.
+Open `http://127.0.0.1:8000`; API docs are at `http://127.0.0.1:8000/docs`.
 
-To use a different API URL, change `API_BASE` near the top of `app.js`.
+## Deploy on Render
 
-
-## test case
-
-`uv run python test_filters.py`
+The root `render.yaml` configures one Python web service. Create a Render Blueprint from this repository; Render will install dependencies with uv, start Uvicorn on its assigned `$PORT`, and check `/api/filters` for health.
