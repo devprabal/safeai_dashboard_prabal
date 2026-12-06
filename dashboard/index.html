@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Service usage — SafeAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main id="usage" class="main-content">
+      <header class="topbar">
+        <a class="brand" href="#usage" aria-label="SafeAI service usage dashboard">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>safe<span class="brand-light">ai</span></span>
+        </a>
+        <div class="topbar-right">
+          <a class="docs-link" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API docs <span>↗</span></a>
+          <div id="connection" class="connection" role="status"><span class="status-dot"></span><span>Connecting to API</span></div>
+          <button id="refresh-button" class="icon-button" type="button" aria-label="Refresh data" title="Refresh data">↻</button>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> PLATFORM ANALYTICS</div>
+          <h1>Service usage</h1>
+          <p class="subtitle">A clear view of requests, errors, latency and spend across your services.</p>
+        </div>
+        <div class="updated"><span class="updated-icon">◷</span><span id="last-updated">Waiting for data</span></div>
+      </section>
+
+      <section class="filter-panel" aria-labelledby="filters-heading">
+        <div class="filter-heading">
+          <div class="filter-title-wrap"><div class="filter-symbol">☷</div><div><h2 id="filters-heading">Filter records</h2><p>Choose one or more criteria</p></div></div>
+          <button id="clear-button" class="clear-button" type="button">Clear filters <span>↺</span></button>
+        </div>
+        <form id="filter-form" class="filter-grid">
+          <label class="field" for="date-filter">
+            <span class="field-label">Date</span>
+            <span class="input-wrap"><span class="field-icon">▦</span><input id="date-filter" name="date" type="date"><span class="input-end-icon">⌄</span></span>
+          </label>
+          <label class="field" for="service-filter">
+            <span class="field-label">Service</span>
+            <span class="input-wrap"><span class="field-icon">▣</span><select id="service-filter" name="service"><option value="">All services</option></select><span class="select-chevron">⌄</span></span>
+          </label>
+          <label class="field" for="region-filter">
+            <span class="field-label">Region</span>
+            <span class="input-wrap"><span class="field-icon">◎</span><select id="region-filter" name="region"><option value="">All regions</option></select><span class="select-chevron">⌄</span></span>
+          </label>
+          <button class="apply-button" type="submit"><span>Apply filters</span><span class="button-arrow">→</span></button>
+        </form>
+      </section>
+
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+      <section class="results-heading" aria-live="polite">
+        <div><h2>Usage overview</h2><p id="result-count">Loading records…</p></div>
+        <div class="date-range"><span class="range-dot"></span><span id="range-label">All available data</span></div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Summary metrics">
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">Total requests</span><span class="metric-icon teal">↗</span></div>
+          <div id="metric-requests" class="metric-value">—</div>
+          <div class="metric-foot"><span class="metric-foot-dot teal-bg"></span><span>Across matching records</span></div>
+          <div class="sparkline teal-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">Total errors</span><span class="metric-icon coral">!</span></div>
+          <div id="metric-errors" class="metric-value">—</div>
+          <div class="metric-foot"><span class="metric-foot-dot coral-bg"></span><span id="error-rate">Across matching records</span></div>
+          <div class="sparkline coral-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">Average p95 latency</span><span class="metric-icon violet">⌁</span></div>
+          <div id="metric-latency" class="metric-value">—<span class="metric-unit"> ms</span></div>
+          <div class="metric-foot"><span class="metric-foot-dot violet-bg"></span><span>Mean across matching records</span></div>
+          <div class="sparkline violet-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">Total cost</span><span class="metric-icon amber">$</span></div>
+          <div id="metric-cost" class="metric-value">—</div>
+          <div class="metric-foot"><span class="metric-foot-dot amber-bg"></span><span>USD across matching records</span></div>
+          <div class="sparkline amber-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+      </section>
+
+      <section class="table-panel" aria-labelledby="records-heading">
+        <div class="table-heading"><div><h2 id="records-heading">Usage records</h2><p>Detailed breakdown for the selected filters</p></div><span id="table-count" class="count-pill">— records</span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Service</th><th>Region</th><th class="numeric">Requests</th><th class="numeric">Errors</th><th class="numeric">P95 latency</th><th class="numeric">Cost (USD)</th></tr></thead>
+            <tbody id="records-body"><tr><td colspan="7" class="loading-cell"><span class="loader"></span> Fetching service data…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="table-footer-text">—</span><span class="source-note"><span class="source-dot"></span> Live API data</span></div>
+      </section>
+      <footer class="page-footer"><span>SafeAI <span class="footer-sep">·</span> Platform analytics</span><span>Service usage dashboard</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

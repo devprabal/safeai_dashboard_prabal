@@ -1,0 +1,13 @@
+[project]
+name = "service-usage-api"
+version = "0.1.0"
+description = "Read-only API for filtering service usage data"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+]
+
+[tool.uv]
+package = false
+
