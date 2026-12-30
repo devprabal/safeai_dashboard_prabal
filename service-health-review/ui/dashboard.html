@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Service review</title>
+<style>{{style.css}}</style>
+</head>
+<body>
+<header><div class="frame top">
+  <div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#08756c"/><path d="M6 17h5l3-9 4 16 3-10 2 3h3" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Service review</div>
+  <span class="badge" id="source"></span>
+  <div class="actions">
+    <button id="print" aria-label="Print report" title="Print or save as PDF"><span data-icon="print"></span></button>
+    <button id="export" class="primary"><span data-icon="download"></span>Export CSV</button>
+  </div>
+</div></header>
+<main class="frame">
+  <section class="heading">
+    <div><h1 id="title"></h1><p id="subtitle"></p></div>
+    <div class="controls">
+      <button class="quiet" id="reset" title="Reset filters" aria-label="Reset filters"><span data-icon="reset"></span></button>
+      <label><span data-icon="box"></span><select id="service" aria-label="Service"></select></label>
+      <label><span data-icon="globe"></span><select id="region" aria-label="Region"></select></label>
+      <details id="range"><summary><span data-icon="calendar"></span><span id="dates"></span><span data-icon="down"></span></summary>
+        <div class="calendar">
+          <div class="presets"><button data-days="7">Last 7 days</button><button data-days="14">Last 14 days</button><button data-days="0">All dates</button></div>
+          <label>From<input id="from" type="date" required></label><label>To<input id="to" type="date" required></label>
+          <p role="alert" id="invalid"></p><button class="primary" id="apply">Apply dates</button>
+        </div>
+      </details>
+    </div>
+  </section>
+  <details id="notes" hidden><summary><span data-icon="info"></span><span id="note-title"></span><span data-icon="down"></span></summary><ul id="checks"></ul></details>
+  <section id="cards" aria-label="Select a metric to chart"></section>
+  <section class="grid">
+    <article id="chart-panel">
+      <div class="section-header"><h2 id="chart-name"></h2><div class="legend"><span>Selected</span><span id="baseline">Previous</span></div></div>
+      <div id="plot"></div><div id="tip" hidden></div>
+    </article>
+    <article id="focus">
+      <div class="section-header"><h2>Review highlights</h2><span id="flag-count"></span></div>
+      <div id="highlights"></div>
+    </article>
+  </section>
+  <article id="table-panel">
+    <div class="section-header">
+      <h2>Breakdown <small id="count"></small></h2>
+      <div class="switch" aria-label="Group by">
+        <button data-group="service">Services</button><button data-group="region">Regions</button><button data-group="date">Daily</button>
+      </div>
+    </div>
+    <div class="mobile-sort"><label for="order">Sort by</label><select id="order"></select><button id="direction" aria-label="Reverse sort"></button></div>
+    <div class="scroll"><table aria-label="Breakdown by selected dimension"><thead id="head"></thead><tbody id="body"></tbody></table></div>
+    <div id="pages" hidden><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+  </article>
+  <footer><details><summary><span data-icon="info"></span>How metrics and flags work <span data-icon="down"></span></summary>
+    <p>Error rate divides all errors by all requests. Unit cost is total USD per 1,000 requests. Missing spend or a zero denominator leaves the affected metric blank. Peak p95 is the largest reported p95 in the selection. Missing readings are excluded.</p>
+    <p id="rules"></p><p>Comparisons require a record for every selected service and region pair on every day of both periods. Gaps suppress the affected changes. A dashed line shows the previous period aligned by day. Flags are prompts to investigate, not service-level objectives.</p>
+    <p>CSV export contains the daily records for the active selection. This HTML contains all dates in the report, including those outside the current filters. Review before sharing.</p>
+  </details><span id="coverage"></span></footer>
+  <noscript>Enable JavaScript to use this offline report. The same initial figures are in report.json.</noscript>
+</main>
+<script type="application/json" id="report">{{report}}</script>
+<script>{{dashboard.js}}</script>
+</body>
+</html>

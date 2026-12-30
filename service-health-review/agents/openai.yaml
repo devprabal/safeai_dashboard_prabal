@@ -1,0 +1,4 @@
+interface:
+  display_name: "Service Health & Cost Review"
+  short_description: "Review daily service reliability and spend offline"
+  default_prompt: "Use $service-health-review to compare the latest week in my metrics file and create an offline dashboard."
