@@ -1,8 +1,12 @@
 # Service Usage Dashboard
 
-A small Python API and static dashboard for filtering and aggregating service usage by date, service, and region.
+[![Service Health Review on Agensi](https://img.shields.io/badge/Service%20Health%20Review-on%20Agensi-1f6feb?style=flat&labelColor=1f6feb)](https://www.agensi.io/skills/service-health-review)
 
-Take home [problem](https://hiring.safeai.global/dashboard) implementation.
+Get an interactive health dashboard and cost report from your service metrics without needing a server. 
+
+> A small Python API and static dashboard for filtering and aggregating service usage by date, service, and region. 
+
+Build the skill from the instructions below or use it from [Agensi](https://www.agensi.io/skills/service-health-review).
 
 ## Generate an offline dashboard from your own data
 
@@ -37,7 +41,7 @@ python3 build_skill.py
 python3 tests/browser_check.py
 ```
 
-Only the last command requires developer tools (Python Playwright and Chrome). It tests the ZIP with network access disabled in the browser and regenerates the three synthetic [marketplace previews](marketplace/listing.md). The original API tests have separate instructions below.
+Only the last command requires developer tools (Python Playwright and Chrome).
 
 ## Folder structure
 
@@ -78,14 +82,9 @@ Only the last command requires developer tools (Python Playwright and Chrome). I
 - `service-usage_copy_for_test.json` — Secondary copy of the service usage data kept in the project.
 - `test_filters.py` — Calls the running API and checks its results against the source JSON, including service normalization and aggregation.
 
-## Launch everything
+---
 
-From the project root, run `uv run python run_dashboard.py` to start the API and dashboard together on port 8000.
+If you are looking for safeai's **Take home** [problem](https://hiring.safeai.global/dashboard) implementation, then checkout the branch: [main](https://github.com/devprabal/safeai_dashboard_prabal/blob/main/README.md)
 
-## Run the tests
+---
 
-With the API server running, run `uv run python test_filters.py` from the project root to verify the API responses against `service-usage.json`.
-
-## Deploy on Render
-
-Create a Render Blueprint for this repository; `render.yaml` builds with `uv sync --frozen` and serves the dashboard and API from one web service.
