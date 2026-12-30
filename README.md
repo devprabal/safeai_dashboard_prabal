@@ -2,7 +2,9 @@
 
 [![Service Health Review on Agensi](https://img.shields.io/badge/Service%20Health%20Review-on%20Agensi-1f6feb?style=flat&labelColor=1f6feb)](https://www.agensi.io/skills/service-health-review)
 
-Get an interactive health dashboard and cost report from your service metrics without needing a server. 
+Get an interactive health dashboard and cost report from your service metrics without needing a server.
+
+It works with AI coding agents Claude Code, Cursor, Codex, opencode and other agents that support the `SKILL.md` format.   
 
 > A small Python API and static dashboard for filtering and aggregating service usage by date, service, and region. 
 
