@@ -30,7 +30,7 @@ const metrics = [
   ["requests","Requests","requests","#147c9b","#e9f5fa"],
   ["rate","Error rate","rate","#ba493d","#fff0ed"],
   ["peak","Peak p95","peak","#735abb","#f1eefb"],
-  ["cost","Total cost","cost","#08796b","#e6f6f1"],
+  ["cost","Total cost","cost","#bc6206","#fff1d8"],
   ["unit","Cost / 1k","unit","#a36715","#fff5e1"]
 ];
 const num = (v, digits=0) => v.toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits});
@@ -137,13 +137,13 @@ function chart() {
   const min=Math.floor(low/step)*step, max=Math.ceil((high||(low?0:1))/step)*step;
   const x=i=>series.length===1?(left+right)/2:left+(right-left)*i/(series.length-1);
   const y=v=>bottom-(v-min)*(bottom-top)/(max-min);
-  let svg=`<defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#169f90" stop-opacity=".19"/><stop offset="1" stop-color="#169f90" stop-opacity=".01"/></linearGradient></defs>`;
+  let svg=`<defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--gold)" stop-opacity=".29"/><stop offset="1" stop-color="var(--gold)" stop-opacity=".01"/></linearGradient></defs>`;
   for(let v=min;v<=max+step/100;v+=step) {
     const value=Math.abs(v)<step/1000?0:v;
     const tick=(metric==="unit" || metric==="cost"?"$":"")+value.toLocaleString("en-US",{
         maximumSignificantDigits:4,notation:Math.abs(value)>=10000?"compact":"standard"})+
         (metric==="rate"?"%":metric==="peak"?" ms":"");
-    svg+=`<path d="M${left} ${y(value)}H${right}" stroke="#e1e8ea" stroke-dasharray="3 3"/>
+    svg+=`<path d="M${left} ${y(value)}H${right}" stroke="var(--line)" stroke-dasharray="3 3"/>
       <text x="${left-10}" y="${y(value)+4}" text-anchor="end">${tick}</text>`;
   }
   const ticks=Math.min(series.length,Math.max(2,Math.floor((right-left)/61)+1));
@@ -152,7 +152,7 @@ function chart() {
     svg+=`<text x="${x(j)}" y="${height-5}" text-anchor="middle">${pretty(series[j].date)}</text>`;
   }
   for(const key of ["prev","now"]) {
-    const current=key==="now", color=current?"#087c71":"#99a8b5";
+    const current=key==="now", color=current?"var(--amber-line)":"var(--baseline)";
     const points=series.map((s,i)=>s[key][metric]==null?null:[x(i),y(s[key][metric])]);
     if(current && points.every(Boolean))
       svg+=`<path d="${line(points)}L${x(points.length-1)} ${y(0)}H${x(0)}Z" fill="url(#wash)"/>`;
@@ -162,7 +162,7 @@ function chart() {
         svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="${current?4.2:3}" fill="${color}" stroke="white" stroke-width="1.7"/>`;
     }
   }
-  plot.innerHTML=`<svg width="100%" height="100%" role="img" aria-label="Daily ${label} in the selected and preceding periods">${svg}<path id="guide" stroke="#77928e" stroke-dasharray="3 3"/></svg>`;
+  plot.innerHTML=`<svg width="100%" height="100%" role="img" aria-label="Daily ${label} in the selected and preceding periods">${svg}<path id="guide" stroke="var(--amber)" stroke-dasharray="3 3"/></svg>`;
   plot.onpointermove=e=>{
     const pos=e.clientX-plot.getBoundingClientRect().left;
     const i=Math.max(0,Math.min(series.length-1,Math.round((pos-left)*(series.length-1)/(right-left))));
