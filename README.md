@@ -1,17 +1,12 @@
 # Service Usage Dashboard
 
-I built a skill for AI coding agents called Service Health Review.
-Get an interactive health dashboard and cost report from your service metrics without needing a server.
-It works with Claude Code, Cursor, and other agents that support the SKILL.md format.
+Safeai's "Take home [problem](https://hiring.safeai.global/dashboard)" implementation.
 
-<a href="https://www.agensi.io/skills/service-health-review" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:9999px;background:#1f6feb;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;text-decoration:none;line-height:1;border:1px solid #1a5fcc"><span style="font-weight:600">Service Health Review</span><span style="opacity:.85"> on Agensi</span></a>
-
----
-
-Branch: [main](https://github.com/devprabal/safeai_dashboard_prabal/blob/main/README.md)  
-
-Below content demonstrates one of the use cases, which was a "Take home [problem](https://hiring.safeai.global/dashboard)".    
+**If you are looking to use it as a skill in your ai agents (Claude Code, Cursor, opencode, Codex) see the branch**: [specialized_dashboard](https://github.com/devprabal/safeai_dashboard_prabal/tree/specialized_dashboard).
+      
 A small Python API and static dashboard for filtering and aggregating service usage by date, service, and region.
+
+>fully vibe coded with codex luna 6 medium
 
 ## Folder structure
 
